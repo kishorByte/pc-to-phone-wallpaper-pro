@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Convert 1080p, 4K, 8K, and ultrawide PC wallpapers into lock-screen clock-safe phone wallpapers with zero quality loss." />
+  <meta name="author" content="Kishor N" />
+  <title>PC to Phone Wallpaper Converter Pro — Kishor N</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>PC to Phone Wallpaper Converter Pro</h1>
+    <p>Zero quality loss • Lock screen clock-safe fit • Native PNG export</p>
+  </header>
+
+  <div class="app-container">
+    <!-- Left Controls -->
+    <div class="panel">
+      <label class="upload-btn" for="imageInput">
+        <span>+ Upload PC Wallpaper</span>
+        <small>Supports 1080p, 4K, 8K & Ultrawide</small>
+        <input type="file" id="imageInput" accept="image/*" />
+      </label>
+
+      <div class="control-group">
+        <label>Fit Mode</label>
+        <div class="mode-grid">
+          <button class="chip active" type="button" data-mode="clock-safe">Clock-Safe</button>
+          <button class="chip" type="button" data-mode="blur-fit">Blur Fit</button>
+          <button class="chip" type="button" data-mode="crop">Full Crop</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Phone Aspect Ratio</label>
+        <div class="ratio-grid">
+          <button class="chip" type="button" data-ratio="9/16">9:16</button>
+          <button class="chip" type="button" data-ratio="9/19.5">9:19.5</button>
+          <button class="chip active" type="button" data-ratio="9/20">9:20</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Background Style</label>
+        <div class="bg-grid">
+          <button class="chip active" type="button" data-bg="merge">Merge Photo</button>
+          <button class="chip" type="button" data-bg="black">Black</button>
+          <button class="chip" type="button" data-bg="white">White</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Vertical Position (Push below clock) <span id="posYVal">60%</span></label>
+        <input type="range" id="posY" min="0" max="100" value="60" />
+      </div>
+
+      <div class="control-group">
+        <label>Zoom <span id="zoomVal">1.00x</span></label>
+        <input type="range" id="zoom" min="0.8" max="2.5" step="0.02" value="1" />
+      </div>
+
+      <div class="control-group">
+        <label>Background Blur <span id="blurVal">40px</span></label>
+        <input type="range" id="blur" min="0" max="80" value="40" />
+      </div>
+
+      <div class="control-group">
+        <label>Top Edge Fade (Clock Readability) <span id="fadeVal">35%</span></label>
+        <input type="range" id="fade" min="0" max="80" value="35" />
+      </div>
+
+      <div class="toggles">
+        <span>Show Lock Screen Clock</span>
+        <input type="checkbox" id="toggleClock" checked />
+      </div>
+
+      <div class="toggles">
+        <span>Show Safe Zone Line</span>
+        <input type="checkbox" id="toggleGuide" checked />
+      </div>
+
+      <div class="info-box" id="infoBox">
+        Upload a PC wallpaper to see exact native output resolution.
+      </div>
+
+      <button class="download-btn" id="downloadBtn" type="button" disabled>
+        Download Full Quality PNG
+      </button>
+    </div>
+
+    <!-- Right Phone Preview -->
+    <div class="preview-stage">
+      <div class="phone-frame" id="phoneFrame">
+        <canvas id="previewCanvas"></canvas>
+        <div class="safe-zone-guide visible" id="safeZoneGuide"></div>
+        <div class="clock-overlay" id="clockOverlay">
+          <div class="clock-date" id="clockDate">Fri, 25 Dec</div>
+          <div class="clock-time" id="clockTime">23:31</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="creator-footer">
+    Created by <a href="https://github.com/kishor_nagaraj" target="_blank" rel="noopener">Kishor N</a> • PC to Phone Wallpaper Converter Pro
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
